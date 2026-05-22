@@ -4,7 +4,7 @@ Aplicativo móvel desenvolvido com **Ionic**, **Angular** e **Capacitor** para A
 
 ## 📋 Sobre o Projeto
 
-**avFormadoraII** é um aplicativo mobile que oferece funcionalidades de gerenciamento de perfil com suporte a temas personalizados. O app é construído com as tecnologias mais modernas do ecossistema Angular.
+**avFormadoraII** é um aplicativo mobile que exibe um perfil de aluno e consome produtos da [FakeStore API](https://fakestoreapi.com/products), com navegação por abas. O app é construído com as tecnologias mais modernas do ecossistema Angular.
 
 ### Tecnologias Utilizadas
 
@@ -14,6 +14,7 @@ Aplicativo móvel desenvolvido com **Ionic**, **Angular** e **Capacitor** para A
 - **TypeScript** - Linguagem de programação
 - **RxJS** - Programação reativa
 - **SCSS** - Pré-processador CSS
+- **HttpClient (Angular)** - Requisições HTTP para consumo de API REST
 
 ## 🚀 Como Começar
 
@@ -111,11 +112,15 @@ npx cap add android
 .
 ├── src/
 │   ├── app/
-│   │   ├── home/              # Componente Home
-│   │   ├── mudar-cor/         # Componente de Mudança de Cores
+│   │   ├── home/              # Tela inicial com perfil do aluno
+│   │   ├── tabs/              # Componente de navegação por abas
+│   │   ├── produto-item/      # Tela de produto por produto
+│   │   ├── lista-produtos/    # Tela de listagem de produtos
+│   │   ├── models/            # Interface Product (tipagem da API)
+│   │   ├── services/          # ProductService (consumo da FakeStore API)
 │   │   ├── app.component.*    # Componente principal
 │   │   └── app.routes.ts      # Rotas da aplicação
-│   ├── assets/                # Recursos estáticos
+│   ├── assets/                # Recursos estáticos (imagens)
 │   ├── environments/          # Configurações de ambiente
 │   ├── theme/                 # Temas e estilos globais
 │   ├── index.html             # Template HTML
@@ -141,19 +146,29 @@ npx cap add android
 
 ## 🎨 Funcionalidades
 
-- **Gerenciamento de Perfil** - Edição de dados do usuário
-- **Mudança de Cores/Temas** - Personalize a aparência do app
+- **Perfil do Aluno** - Exibe nome, turma, unidade e turno na tela inicial
+- **Produto por Produto** - Navega pelos produtos da FakeStore API um a um, com botões Anterior e Próximo
+- **Lista de Produtos** - Exibe todos os produtos com imagem, nome, preço, categoria e ícone de carrinho
+- **Navegação por Abas** - Tab bar inferior com 3 abas: Perfil, Produto e Lista
+- **Consumo de API REST** - Dados obtidos em tempo real via GET em `https://fakestoreapi.com/products`
 - **Interface Responsiva** - Otimizada para dispositivos móveis
-- **Integração com APIs Nativas** - Acesso a funcionalidades do Android via Capacitor
 
 ## 📦 Dependências Principais
 
-- `@angular/*` - Framework Angular
+- `@angular/*` - Framework Angular (inclui HttpClient)
 - `@ionic/angular` - Componentes Ionic
 - `@capacitor/*` - Acesso a APIs nativas do dispositivo
 - `ionicons` - Biblioteca de ícones
 - `rxjs` - Programação reativa
 - `zone.js` - Zone.js para Angular
+
+## 🌐 API Utilizada
+
+| Endpoint | Método | Descrição |
+|----------|--------|-----------|
+| `https://fakestoreapi.com/products` | GET | Retorna lista completa de produtos |
+
+Campos retornados por produto: `id`, `title`, `price`, `description`, `category`, `image`, `rating`.
 
 ## 🔐 Build e Deploy
 
@@ -178,10 +193,11 @@ Os arquivos estarão em `android/app/build/outputs/apk/`
 
 Este projeto é fornecido conforme está. Verifique o arquivo de licença para mais detalhes.
 
-## 📞 Suporte
+## Autor
 
-Para dúvidas ou problemas, abra uma issue no repositório.
+**Lucas da Silva de Moura**  
+Estudante de Análise e Desenvolvimento de Sistemas
 
 ---
 
-**Última atualização:** 29 de abril de 2026
+**Última atualização:** 22 de maio de 2026
