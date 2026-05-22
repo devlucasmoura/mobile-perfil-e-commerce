@@ -3,8 +3,9 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent,
-  IonList, IonItem, IonThumbnail, IonLabel,
-  IonSpinner, IonButton
+  IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle,
+  IonCardContent, IonThumbnail, IonButton,
+  IonSpinner, IonSearchbar
 } from '@ionic/angular/standalone';
 import { ProductService } from '../services/product.service';
 import { Product } from '../models/product.model';
@@ -17,13 +18,16 @@ import { Product } from '../models/product.model';
   imports: [
     CommonModule, RouterModule,
     IonHeader, IonToolbar, IonTitle, IonContent,
-    IonList, IonItem, IonThumbnail, IonLabel,
-    IonSpinner, IonButton
+    IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle,
+    IonCardContent, IonThumbnail, IonButton,
+    IonSpinner, IonSearchbar
   ]
 })
 export class ListaProdutosPage implements OnInit {
   products: Product[] = [];
   loading = true;
+  showAll = false;
+  searchTerm = '';
 
   constructor(private productService: ProductService) {}
 
@@ -37,5 +41,17 @@ export class ListaProdutosPage implements OnInit {
         this.loading = false;
       }
     });
+  }
+
+  get filteredProducts(): Product[] {
+    const term = this.searchTerm.trim().toLowerCase();
+    if (!term) {
+      return this.products;
+    }
+    return this.products.filter(product => product.title.toLowerCase().includes(term));
+  }
+
+  toggleList() {
+    this.showAll = !this.showAll;
   }
 }

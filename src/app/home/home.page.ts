@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { 
-  IonHeader, IonToolbar, IonTitle, IonContent, 
-  IonCard, IonCardHeader, IonCardTitle, 
-  IonCardSubtitle, IonCardContent, IonButton 
+import {
+  IonHeader, IonToolbar, IonTitle, IonContent,
+  IonCard, IonCardHeader, IonCardTitle,
+  IonCardSubtitle, IonCardContent, IonButton
 } from '@ionic/angular/standalone';
 
 @Component({
@@ -13,11 +13,9 @@ import {
   standalone: true,
   imports: [
     RouterModule,
-    IonHeader, IonToolbar, IonTitle, IonContent, 
-    IonCard, IonCardHeader, IonCardTitle, 
+    IonHeader, IonToolbar, IonTitle, IonContent,
+    IonCard, IonCardHeader, IonCardTitle,
     IonCardSubtitle, IonCardContent, IonButton
   ],
 })
-export class HomePage {
-  constructor() {}
-}
+export class HomePage {}

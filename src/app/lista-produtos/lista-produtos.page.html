@@ -10,21 +10,46 @@
     <ion-spinner name="crescent"></ion-spinner>
   </div>
 
-  <ion-list *ngIf="!loading">
-    <ion-item *ngFor="let product of products" lines="full">
-      <ion-thumbnail slot="start">
-        <img [src]="product.image" [alt]="product.title" />
-      </ion-thumbnail>
-      <ion-label>
-        <h2>{{ product.title }}</h2>
-        <p>R$ {{ product.price | number:'1.2-2' }}</p>
-        <p>{{ product.category }}</p>
-      </ion-label>
-    </ion-item>
-  </ion-list>
+  <div *ngIf="!loading" class="list-actions">
+    <ion-button expand="block" (click)="toggleList()" *ngIf="!showAll">
+      Mostrar todos os produtos
+    </ion-button>
+    <ion-button expand="block" color="medium" (click)="toggleList()" *ngIf="showAll">
+      Ocultar lista
+    </ion-button>
+  </div>
 
-  <ion-button expand="block" routerLink="/home" routerDirection="back" class="back-btn">
-    Voltar
-  </ion-button>
+  <div *ngIf="!loading && showAll" class="products-list">
+    <ion-searchbar
+      [value]="searchTerm"
+      (ionInput)="searchTerm = $event.detail.value || ''"
+      placeholder="Buscar produto"
+      debounce="250"
+    ></ion-searchbar>
+
+    <ng-container *ngIf="filteredProducts.length; else noProducts">
+      <ion-card *ngFor="let product of filteredProducts" class="product-card">
+        <ion-card-header>
+          <ion-card-title>{{ product.title }}</ion-card-title>
+          <ion-card-subtitle>{{ product.category }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="item-row">
+            <ion-thumbnail>
+              <img [src]="product.image" [alt]="product.title" />
+            </ion-thumbnail>
+            <div class="content-details">
+              <p class="price">R$ {{ product.price | number:'1.2-2' }}</p>
+              <p>{{ product.description }}</p>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+
+    <ng-template #noProducts>
+      <p class="empty-state">Nenhum produto encontrado.</p>
+    </ng-template>
+  </div>
 
 </ion-content>
