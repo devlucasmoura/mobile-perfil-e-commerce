@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Produto {{ currentIndex + 1 }} de {{ products.length }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div *ngIf="loading" class="center">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ng-container *ngIf="!loading && current">
+    <ion-card class="product-card">
+      <div class="img-wrapper">
+        <img [src]="current.image" [alt]="current.title" />
+      </div>
+
+      <ion-card-header>
+        <ion-badge color="medium">{{ current.category }}</ion-badge>
+        <ion-card-title>{{ current.title }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="price">R$ {{ current.price | number:'1.2-2' }}</p>
+        <p class="description">{{ current.description }}</p>
+        <p class="rating">Avaliacao: {{ current.rating.rate }} / 5 ({{ current.rating.count }} votos)</p>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="nav-buttons">
+      <ion-button [disabled]="currentIndex === 0" (click)="anterior()">
+        Anterior
+      </ion-button>
+      <ion-button [disabled]="currentIndex === products.length - 1" (click)="proximo()">
+        Proximo
+      </ion-button>
+    </div>
+  </ng-container>
+
+  <ion-button expand="block" routerLink="/home" routerDirection="back" class="back-btn">
+    Voltar
+  </ion-button>
+
+</ion-content>

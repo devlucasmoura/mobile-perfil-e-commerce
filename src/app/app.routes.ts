@@ -11,7 +11,11 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'mudar-cor',
-    loadComponent: () => import('./mudar-cor/mudar-cor.page').then( m => m.MudarCorPage)
+    path: 'lista-produtos',
+    loadComponent: () => import('./lista-produtos/lista-produtos.page').then((m) => m.ListaProdutosPage),
+  },
+  {
+    path: 'produto-item',
+    loadComponent: () => import('./produto-item/produto-item.page').then((m) => m.ProdutoItemPage),
   },
 ];

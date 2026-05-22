@@ -1,0 +1,38 @@
+ion-toolbar {
+  --background: #212121;
+  --color: #ffffff;
+}
+
+ion-title {
+  text-align: center;
+}
+
+ion-thumbnail img {
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+ion-label h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: normal;
+}
+
+ion-label p {
+  font-size: 0.8rem;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.back-btn {
+  margin-top: 1.5rem;
+  --background: #212121;
+  --color: #ffffff;
+  --border-radius: 2rem;
+}
