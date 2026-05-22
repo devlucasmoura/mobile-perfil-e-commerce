@@ -5,8 +5,10 @@ import {
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle,
   IonCardContent, IonThumbnail, IonButton,
-  IonSpinner, IonSearchbar
+  IonSpinner, IonSearchbar, IonIcon
 } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { cartOutline } from 'ionicons/icons';
 import { ProductService } from '../services/product.service';
 import { Product } from '../models/product.model';
 
@@ -20,7 +22,7 @@ import { Product } from '../models/product.model';
     IonHeader, IonToolbar, IonTitle, IonContent,
     IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle,
     IonCardContent, IonThumbnail, IonButton,
-    IonSpinner, IonSearchbar
+    IonSpinner, IonSearchbar, IonIcon
   ]
 })
 export class ListaProdutosPage implements OnInit {
@@ -29,7 +31,9 @@ export class ListaProdutosPage implements OnInit {
   showAll = false;
   searchTerm = '';
 
-  constructor(private productService: ProductService) {}
+  constructor(private productService: ProductService) {
+    addIcons({ cartOutline });
+  }
 
   ngOnInit() {
     this.productService.getAll().subscribe({

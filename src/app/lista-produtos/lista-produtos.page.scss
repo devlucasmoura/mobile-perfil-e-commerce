@@ -88,3 +88,14 @@ ion-button {
   --color: #ffffff;
   --border-radius: 2rem;
 }
+
+.cart-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.cart-icon {
+  font-size: 1.4rem;
+  color: #212121;
+}
