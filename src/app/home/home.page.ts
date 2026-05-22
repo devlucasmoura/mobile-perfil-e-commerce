@@ -3,7 +3,7 @@ import { RouterModule } from '@angular/router';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonCard, IonCardHeader, IonCardTitle,
-  IonCardSubtitle, IonCardContent, IonButton
+  IonCardSubtitle, IonCardContent
 } from '@ionic/angular/standalone';
 
 @Component({
@@ -15,7 +15,7 @@ import {
     RouterModule,
     IonHeader, IonToolbar, IonTitle, IonContent,
     IonCard, IonCardHeader, IonCardTitle,
-    IonCardSubtitle, IonCardContent, IonButton
+    IonCardSubtitle, IonCardContent
   ],
 })
 export class HomePage {}
